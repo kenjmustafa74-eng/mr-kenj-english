@@ -15,7 +15,7 @@ test('the page uses the shared lock helper and does not pretend local storage is
   assert.match(index, /gameAllowed\(S\.game\)/);
   assert.doesNotMatch(index, /localStorage\.setItem\(['"]kenj-locks/);
   assert.match(sw, /level-access\.js/);
-  assert.match(sw, /mr-kenj-v7/);
+  assert.match(sw, /mr-kenj-v8/);
   assert.match(sw, /level-access\.config\.js/);
   assert.match(readme, /docs\/level-access\.md/);
 });
@@ -28,4 +28,24 @@ test('new classroom copy stays in British English and avoids the excluded words'
   assert.match(docs, /behaviour/);
   assert.doesNotMatch(blob, /rainbow|pork|pig\b|bacon|swine/i);
   assert.doesNotMatch(docs, /\bbehavior\b/);
+});
+
+test('the published page and manifest meet the PWA checklist', () => {
+  assert.match(index, /<meta charset="utf-8">/);
+  assert.doesNotMatch(index, /charset=utf8/);
+  const head = index.slice(0, index.indexOf('</head>'));
+  assert.match(head, /<title>Your English Study Guide with Mr\. Kenj<\/title>/);
+  assert.match(index, /<html lang="en">/);
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
+  assert.match(manifest.description, /Levels A, B and C/);
+  assert.equal(manifest.icons.some((icon) => icon.purpose === 'maskable' && icon.src === 'icon-maskable.png'), true);
+  assert.equal(fs.existsSync(path.join(__dirname, '..', 'icon-maskable.png')), true);
+  assert.match(sw, /fonts\.googleapis\.com/);
+  assert.match(sw, /fonts\.gstatic\.com/);
+  assert.match(sw, /response\.ok/);
+  assert.match(sw, /mode==='navigate'/);
+  assert.doesNotMatch(index, /more fast|more good|call 112|civilization/i);
+  assert.match(index, /call 999/);
+  assert.match(index, /civilisation/);
+  assert.doesNotMatch(index, /rainbow|🐷|🐖|\bpigs?\b/i);
 });

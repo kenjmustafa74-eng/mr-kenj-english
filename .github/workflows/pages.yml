@@ -42,6 +42,7 @@ jobs:
             icon.svg \
             icon-192.png \
             icon-512.png \
+            icon-maskable.png \
             _site/
           test -s _site/index.html
           test -s _site/level-access.config.js

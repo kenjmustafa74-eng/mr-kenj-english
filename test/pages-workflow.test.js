@@ -13,7 +13,8 @@ const expected = [
   'sw.js',
   'icon.svg',
   'icon-192.png',
-  'icon-512.png'
+  'icon-512.png',
+  'icon-maskable.png'
 ];
 
 test('the Pages workflow publishes only the static study app', () => {
